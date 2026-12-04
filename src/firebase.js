@@ -1,21 +1,3 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-};
-
-const required = ['apiKey', 'authDomain', 'projectId', 'appId'];
-export const isFirebaseConfigured = required.every((key) => Boolean(firebaseConfig[key]));
-
-let app;
-if (isFirebaseConfigured) {
-  app = initializeApp(firebaseConfig);
-}
-
-export const auth = app ? getAuth(app) : null;
-export const db = app ? getFirestore(app) : null;
+import {initializeApp} from 'firebase/app';import {getAuth} from 'firebase/auth';import {getFirestore} from 'firebase/firestore';
+const firebaseConfig={apiKey:"AIzaSyDBMaihHqAmEU12YjXqwXPql70apBLp26Q",authDomain:"indais-online-catalog.firebaseapp.com",projectId:"indais-online-catalog",storageBucket:"indais-online-catalog.firebasestorage.app",messagingSenderId:"512263125527",appId:"1:512263125527:web:eb51d8e8a78d106f1cba52"};
+const app=initializeApp(firebaseConfig);export const auth=getAuth(app);export const db=getFirestore(app);
